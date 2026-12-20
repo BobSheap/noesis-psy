@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>NOESIS · Atelier de psychologie</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="stats.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="bar"><div class="logo"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#114841"/><g transform="translate(21 21)" stroke="#aeefd2" stroke-width="1.7" fill="none"><ellipse rx="15" ry="6" transform="rotate(45)"/><ellipse rx="15" ry="6" transform="rotate(-45)"/></g><circle cx="21" cy="21" r="3" fill="#ffb452"/></svg>NOESIS</div>
+<nav aria-label="Ateliers"><button>Statistiques</button><button>Expérience</button><button>Protocole</button><button>Lectures</button></nav>
+<button id="data">Mes fichiers</button></div></header>
+<main>
+<section>
+<div class="intro"><div class="kicker">Atelier de statistiques</div><h1>Explorer une corrélation</h1>
+<p>Observe comment deux scores évoluent ensemble. Modifie quelques valeurs pour voir ce qui change.</p></div>
+<div class="layout"><article>
+<div class="row"><h2>Données</h2><button class="light" id="sample">Exemple</button></div>
+<p class="hint" id="format">Une paire par ligne, sans en-tête. Sépare les valeurs par « ; » ou une tabulation. Virgules décimales acceptées.</p>
+<div class="twins"><label>Axe X<input id="xlabel" maxlength="36" value="Sagesse"></label><label>Axe Y<input id="ylabel" maxlength="36" value="Changements (%)"></label></div>
+<label for="pairs" class="sr">Paires de scores</label><textarea id="pairs" aria-describedby="format" spellcheck="false" rows="8"></textarea>
+<div class="row"><button id="load">Importer CSV</button><button id="csv">Exporter CSV</button></div><input hidden type="file" id="file" accept=".csv,.tsv,.txt">
+<p id="error" role="alert"></p><small>Série temporaire. Utilise uniquement des scores anonymes et exporte-les avant de fermer.</small>
+</article><div><article class="plot">
+<div class="row"><h2>Nuage de points</h2><span id="origin" class="pill">Exemple fictif</span></div>
+<div id="chart"></div>
+<div class="metrics"><div>Observations<b id="n"></b></div><div>Pearson · r<b id="r"></b></div><div>Spearman · ρ<b id="rho"></b></div></div>
+<div id="interpret" role="status"></div>
+</article></div></div>
+<article id="summary"><div class="row"><h2>Statistiques descriptives</h2><button id="report">Exporter le résumé</button></div><div class="scroll"><table id="table"></table></div></article>
+<details><summary>Comment lire ces résultats ?</summary><p>Pearson mesure une association linéaire. Spearman applique Pearson aux rangs moyens et décrit une tendance monotone. Si une variable est constante, ces deux coefficients sont indéfinis. L’écart-type est calculé avec n − 1.</p><p>Un point peut représenter plusieurs paires identiques. Une observation extrême peut peser sur le résultat. Essaye de remplacer la dernière ligne par « 5;100 ». Compare ensuite les deux coefficients.</p><p>Ces calculs sont descriptifs. Ils ne donnent ni test de significativité ni preuve de causalité.</p></details>
+</section>
+<section hidden>
+<div class="intro"><div class="kicker">Psychologie cognitive</div><h1>Le défi des couleurs</h1><p>Une démonstration de l’effet Stroop en douze essais.</p></div>
+<article class="center"><h2 id="trial">Quelle est la couleur de l’encre ?</h2>
+<p id="guide">Ignore le mot écrit. Par exemple, pour <b style="color:#1753b6">ROUGE</b>, choisis Bleu. Utilise les boutons ou les touches R, V et B.</p>
+<div id="stimulus">+</div><div id="choices" hidden></div>
+<button class="primary" id="start">Commencer</button> <button id="stop" hidden>Arrêter</button>
+<div id="scores" aria-live="polite"></div></article>
+<article><h2>Ce qu’on compare</h2><p>Un essai est congruent quand le mot et sa couleur correspondent. Dans un essai incongruent, la lecture du mot peut gêner la réponse. On compare ici les temps médians des réponses correctes dans les deux conditions.</p><p>Garde le même mode de réponse. La perception des couleurs, le matériel et le nombre réduit d’essais limitent l’interprétation. Cette activité pédagogique ne fournit aucun diagnostic.</p></article>
+</section>
+<section hidden>
+<div class="intro"><div class="kicker">Méthode expérimentale</div><h1>Construire un protocole</h1><p>Décris tes choix avant le recueil. Exporte ensuite une fiche à discuter avec ton groupe.</p></div>
+<article><div class="row"><h2 id="progress"></h2><button id="template">Charger un exemple fictif</button></div>
+<progress id="done" max="8"></progress><div id="fields" class="twins"></div>
+<button class="primary" id="exportPlan">Exporter en Markdown</button></article>
+</section>
+<section hidden>
+<div class="intro"><div class="kicker">Revue de littérature</div><h1>Mes fiches de lecture</h1><p>Garde une trace de la méthode, des résultats et des limites de chaque article.</p></div>
+<div class="layout"><article><h2 id="formTitle">Nouvelle fiche</h2><form id="reader">
+<label>Référence bibliographique<textarea name="citation" rows="3" required maxlength="2500"></textarea></label>
+<label>DOI facultatif<input name="doi" placeholder="10.…/…" maxlength="300"></label>
+<label>Population et méthode<textarea name="method" rows="2"></textarea></label>
+<label>Résultats et pages<textarea name="finding" rows="2"></textarea></label>
+<label>Limites et apport à mon hypothèse<textarea name="limit" rows="2"></textarea></label>
+<button class="primary">Enregistrer</button> <button type="reset">Annuler</button></form></article>
+<article><div class="row"><h2>Bibliothèque</h2><button id="exportRefs">Exporter les fiches</button></div><input type="search" id="search" aria-label="Rechercher dans les fiches" placeholder="Rechercher un auteur, un concept…"><div id="books"></div></article></div></section>
+<footer><span>NOESIS · Psychologie · v1.0</span><span id="storage" role="status"></span></footer>
+</main><dialog id="dialog"><form method="dialog"><button class="close">Fermer</button></form><h2>Mes fichiers</h2>
+<p>Le protocole et les fiches enregistrées restent dans ce navigateur. Les scores et les essais de couleur sont temporaires. Aucun envoi automatique.</p>
+<p>La sauvegarde JSON contient le protocole et les fiches. Elle est lisible en clair. Évite les données personnelles ou cliniques.</p>
+<button id="backup" class="primary">Sauvegarder</button> <button id="restore">Restaurer</button><input id="json" type="file" accept=".json" hidden><p id="feedback" role="status"></p></dialog>
+</body></html>

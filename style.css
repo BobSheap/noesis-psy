@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+:root{--ink:#103e3c;--green:#00675e;--line:#d5e0dc;--muted:#516b6a;--mint:#e1f4eb}
+body{margin:0;background:#f4f7f5;color:var(--ink);font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,main{max-width:1180px;padding:0 32px;margin:auto}
+.bar,.logo,nav,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.row,footer{justify-content:space-between}
+.bar{min-height:84px}
+.logo{letter-spacing:4px;font-size:21px;font-weight:750}
+button,input,textarea{font:inherit;border:1px solid #c6d6d1;color:inherit;background:white;border-radius:9px;padding:10px 13px}
+button{font-weight:600;cursor:pointer;font-size:14px;min-height:42px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:not(:disabled),button[aria-current],.light{background:var(--mint);color:#005d50}
+nav{gap:4px}
+nav button,.light{border:0}
+.primary,#data{background:var(--ink);color:white;border-color:transparent}
+.primary:hover:not(:disabled),#data:hover{background:var(--green);color:white}
+:focus-visible{outline:3px solid #c77919;outline-offset:2px}
+.intro{padding:42px 0 28px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.75px;color:var(--green);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(37px,4.7vw,61px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:8px 0 12px}
+h2{font-size:21px;letter-spacing:-.5px}
+p{color:var(--muted);margin:10px 0 16px}
+.intro p{margin:0;font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.58fr);gap:20px;align-items:start}
+article,details,dialog{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;margin-bottom:20px;box-shadow:0 3px 8px #173a3904;overflow-wrap:anywhere}
+.hint,small,footer{font-size:14px;color:var(--muted)}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+label{font-weight:600;font-size:14px;display:block;margin-top:12px}
+input,textarea{width:100%;margin:6px 0 10px;display:block;font-weight:400;font-size:16px}
+textarea{resize:vertical;min-height:65px}
+#pairs{background:#f7faf8;line-height:1.55;font-family:Consolas,monospace;white-space:pre}
+.pill{color:#7b4810;background:#fff0d6;padding:5px 11px;font-size:13px;border-radius:18px;font-weight:600}
+#chart svg{display:block;width:100%;margin:14px auto;max-height:335px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);background:#103e3c;color:#d0f0e2;padding:20px 4px;border-radius:14px;font-size:14px;text-align:center}
+.metrics div+div{border-left:1px solid #48716f}
+.metrics b{display:block;font:normal 34px Georgia,serif;color:white;margin-top:4px}
+#interpret{font-size:15px;margin-top:14px}
+#error,#feedback{color:#982e1c}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;margin-top:16px}
+td,th{border-top:1px solid var(--line);padding:11px 10px;min-width:80px}
+th:first-child{text-align:left}
+summary{font-weight:600;cursor:pointer}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);margin-top:26px}
+dialog{max-width:min(94vw,540px);margin:auto;color:inherit}
+dialog::backdrop{background:#05282580}
+.close{float:right}
+progress{width:100%;accent-color:var(--green);margin:20px 0}
+#fields textarea{min-height:123px}
+.center{text-align:center}
+#stimulus{font-size:clamp(38px,9vw,86px);font-weight:bold;line-height:2.2}
+#choices button{margin:4px 3px 20px;min-width:78px}
+#books article{box-shadow:none;padding:18px;margin:12px 0;white-space:pre-wrap}
+a{color:var(--green)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){
+.bar{padding-top:15px;padding-bottom:10px}
+nav{order:3;flex-basis:100%}
+.layout{grid-template-columns:1fr}
+.layout>article{margin-bottom:0}
+.layout{margin-bottom:20px}
+.plot{margin-bottom:0}
+}
+@media(max-width:600px){
+.bar,main{padding-left:14px;padding-right:14px}
+nav{display:grid;grid-template-columns:1fr 1fr}
+nav button{padding:8px}
+article,details{padding:16px;border-radius:14px}
+.intro{padding:26px 0 20px}
+.metrics{font-size:12px;padding:14px 0}
+.metrics b{font-size:23px}
+#fields{grid-template-columns:1fr}
+#choices button{padding:8px;min-width:68px}
+#pairs{height:138px}
+.logo{font-size:18px}
+}[hidden]{display:none!important}
